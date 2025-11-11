@@ -194,4 +194,4 @@ Always use prepared statements with your database driver for maximum security.
 
 ## License
 
-This library is part of the SkyDiablo collection and follows the same licensing terms. 
+MIT
