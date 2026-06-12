@@ -190,4 +190,20 @@ class QueryBuilderTest extends TestCase
         $this->assertEquals("SELECT * FROM users WHERE name = ? AND age > ?", $result->getQuery());
         $this->assertEquals(['John', 25], $result->getParameters());
     }
+
+    public function testIgnoresPostgresTypeCasts()
+    {
+        $query = "SELECT * FROM events WHERE created_at > NOW() - '1 minute'::INTERVAL AND user_id = :user_id";
+
+        $this->assertEquals(['user_id'], QueryBuilder::getParameterNames($query));
+        $this->assertTrue(QueryBuilder::validateParameters($query, ['user_id' => 42]));
+
+        $result = QueryBuilder::build($query, ['user_id' => 42]);
+
+        $this->assertEquals(
+            "SELECT * FROM events WHERE created_at > NOW() - '1 minute'::INTERVAL AND user_id = ?",
+            $result->getQuery()
+        );
+        $this->assertEquals([42], $result->getParameters());
+    }
 } 

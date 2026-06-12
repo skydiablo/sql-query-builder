@@ -14,7 +14,7 @@ class QueryBuilder
     /**
      * Regex pattern to find named parameters
      */
-    private const NAMED_PARAMETER_PATTERN = '/:([a-zA-Z_][a-zA-Z0-9_]*)/';
+    private const NAMED_PARAMETER_PATTERN = '/(?<!:):([a-zA-Z_][a-zA-Z0-9_]*)/';
     
     /**
      * Find all named parameters that are not inside quoted strings
